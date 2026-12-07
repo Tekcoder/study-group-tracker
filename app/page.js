@@ -40,6 +40,7 @@ export default async function HomePage() {
         <SessionList
           groups={upcoming}
           userId={user.id}
+          userEmail={user.email}
           empty="No upcoming sessions. Create a study group to get one on the calendar."
         />
         {groups.length > 0 && <Link href="/calendar" className="text-link">Open the calendar</Link>}

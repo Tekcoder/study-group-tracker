@@ -25,16 +25,16 @@ export default async function GroupsPage() {
 
       <section className="stack" aria-labelledby="organizing">
         <h2 id="organizing">You’re organizing</h2>
-        <SessionList groups={organizing} userId={user.id} empty="You haven’t created any study sessions yet." />
+        <SessionList groups={organizing} userId={user.id} userEmail={user.email} empty="You haven’t created any study sessions yet." />
       </section>
 
       <section className="stack" aria-labelledby="invited">
         <h2 id="invited">You’re invited to</h2>
-        <SessionList groups={invited} userId={user.id} empty="No invitations yet." />
+        <SessionList groups={invited} userId={user.id} userEmail={user.email} empty="No invitations yet." />
       </section>
       <section className="stack" aria-labelledby="past">
         <h2 id="past">Past sessions</h2>
-        <SessionList groups={past} userId={user.id} empty="No past sessions yet." />
+        <SessionList groups={past} userId={user.id} userEmail={user.email} empty="No past sessions yet." />
       </section>
     </div>
   );

@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import TopicBadge from './TopicBadge';
+import RsvpButtons from './RsvpButtons';
 import { formatDate, formatTime } from '@/lib/format';
 
-export default function SessionList({ groups, userId, empty }) {
+export default function SessionList({ groups, userId, userEmail, empty }) {
   if (!groups.length) return <p className="empty">{empty}</p>;
   return (
     <ul className="sessions">
@@ -23,7 +24,9 @@ export default function SessionList({ groups, userId, empty }) {
                 <span>{mine ? 'You’re organizing' : 'You’re invited'}</span>
               </span>
             </div>
-            {mine && <Link className="btn btn-quiet" href={`/groups/${g.id}/edit`}>Edit</Link>}
+            {mine
+              ? <Link className="btn btn-quiet" href={`/groups/${g.id}/edit`}>Edit</Link>
+              : <RsvpButtons groupId={g.id} initialStatus={g.rsvps?.[userEmail]} />}
           </li>
         );
       })}
