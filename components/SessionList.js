@@ -2,7 +2,7 @@ import Link from 'next/link';
 import TopicBadge from './TopicBadge';
 import RsvpButtons from './RsvpButtons';
 import { formatDate, formatTime } from '@/lib/format';
-
+import { countGoing } from '@/lib/rsvp';
 export default function SessionList({ groups, userId, userEmail, empty }) {
   if (!groups.length) return <p className="empty">{empty}</p>;
   return (
@@ -19,7 +19,7 @@ export default function SessionList({ groups, userId, userEmail, empty }) {
               <span className="session-name">{g.groupName}</span>
               <span className="session-meta">
                 <TopicBadge topic={g.topic} />
-                <span>{g.invitees.length} invited</span>
+                <span>{countGoing(g)} of {g.invitees.length} going</span>
                 {g.location && <span>{g.location}</span>}
                 <span>{mine ? 'You’re organizing' : 'You’re invited'}</span>
               </span>
