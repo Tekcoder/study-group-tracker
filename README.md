@@ -2,6 +2,10 @@
 
 A lightweight Next.js (App Router) app for students to organize study sessions.
 Data is stored in JSON files under `data/` — no database needed.
+## Who it's for
+
+Volunteers and students at our local tech non-profit use this app to plan study
+sessions for topics such as Linux, Bash, and SQL.
 
 ## Run it
 
@@ -45,3 +49,6 @@ swap `lib/db.js` for a real database — the rest of the app only calls `readJso
 ## Adding topics
 
 Edit `TOPICS` and `TOPIC_COLORS` in `lib/constants.js`.
+## Contributors
+
+- Roheem Olayemi (tekcoder)
