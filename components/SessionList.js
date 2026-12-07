@@ -19,6 +19,7 @@ export default function SessionList({ groups, userId, empty }) {
               <span className="session-meta">
                 <TopicBadge topic={g.topic} />
                 <span>{g.invitees.length} invited</span>
+                {g.location && <span>{g.location}</span>}
                 <span>{mine ? 'You’re organizing' : 'You’re invited'}</span>
               </span>
             </div>

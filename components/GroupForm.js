@@ -22,6 +22,7 @@ export default function GroupForm({ mode = 'create', groupId, initial, directory
     topic: initial?.topic ?? '',
     date: initial?.date ?? '',
     time: initial?.time ?? '',
+    location: initial?.location ?? '',
   });
   const [invitees, setInvitees] = useState(initial?.invitees ?? []);
   const [query, setQuery] = useState('');
@@ -105,6 +106,14 @@ export default function GroupForm({ mode = 'create', groupId, initial, directory
           <input id="time" type="time" value={values.time} onChange={update('time')} required aria-invalid={!!errors.time} />
         </Field>
       </div>
+
+      <Field id="location" label="Location (optional)" error={errors.location}>
+        <input
+          id="location" value={values.location} onChange={update('location')}
+          maxLength={100} placeholder="e.g. Room 204 or a video call link"
+          aria-invalid={!!errors.location} aria-describedby={errors.location ? 'location-error' : undefined}
+        />
+      </Field>
 
       <fieldset className={`field${errors.invitees ? ' has-error' : ''}`}>
         <legend>Invited students</legend>

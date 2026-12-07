@@ -36,6 +36,9 @@ export default async function RootLayout({ children }) {
           </div>
         </header>
         <main id="main" className="page">{children}</main>
+        <footer className="site-footer">
+          <p>Study Group Tracker is a volunteer project for students at our local tech non-profit.</p>
+        </footer>
       </body>
     </html>
   );
