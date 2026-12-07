@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { TOPIC_COLORS } from '@/lib/constants';
 import { formatDate, formatTime, toDateKey } from '@/lib/format';
 import TopicBadge from './TopicBadge';
-
+import { countGoing } from '@/lib/rsvp';
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
 const MAX_CHIPS = 3;
@@ -113,8 +113,9 @@ export default function CalendarView({ groups, userId, initialMonth }) {
               <span className="panel-name">{g.groupName}</span>
               <span className="session-meta">
                 <TopicBadge topic={g.topic} />
-                <span>{g.invitees.length} invited</span>
+                <span>{countGoing(g)} of {g.invitees.length} going</span>
               </span>
+              <a href={`/api/groups/${g.id}/ics`}>Add to calendar</a>
               {g.createdBy === userId
                 ? <Link className="btn btn-quiet" href={`/groups/${g.id}/edit`}>Edit session</Link>
                 : <span className="hint">You’re invited</span>}

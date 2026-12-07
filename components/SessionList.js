@@ -22,6 +22,7 @@ export default function SessionList({ groups, userId, userEmail, empty }) {
                 <span>{countGoing(g)} of {g.invitees.length} going</span>
                 {g.location && <span>{g.location}</span>}
                 <span>{mine ? 'You’re organizing' : 'You’re invited'}</span>
+                <a href={`/api/groups/${g.id}/ics`}>Add to calendar</a>
               </span>
             </div>
             {mine
