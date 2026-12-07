@@ -10,5 +10,8 @@
   { "id": "s09", "name": "Grace Kowalski", "email": "grace.kowalski@example.org" },
   { "id": "s10", "name": "Mateo Rossi", "email": "mateo.rossi@example.org" },
   { "id": "s11", "name": "Hana Sato", "email": "hana.sato@example.org" },
-  { "id": "s12", "name": "Jamal Williams", "email": "jamal.williams@example.org" }
+  { "id": "s12", "name": "Jamal Williams", "email": "jamal.williams@example.org" },
+  { "id": "s13", "name": "Olivia Brooks", "email": "olivia.brooks@example.org" },
+  { "id": "s14", "name": "Arjun Mehta", "email": "arjun.mehta@example.org" },
+  { "id": "s15", "name": "Chloé Dubois", "email": "chloe.dubois@example.org" }
 ]
